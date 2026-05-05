@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بيتزا هاوس | المنيو الانتعاشي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f0f7f7; 
+      --accent-mint: #00cec9; 
+      --deep-ocean: #0984e3; 
+      --glass-white: rgba(255, 255, 255, 0.95);
+      --text-dark: #2d3436;
+      --text-light: #636e72;
+      --card-shadow: 0 10px 25px rgba(0, 206, 201, 0.08); 
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-main);
+      font-family: 'Vazirmatn', sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    
+    .header-modern {
+      height: 35vh;
+      background: linear-gradient(135deg, var(--deep-ocean), var(--accent-mint));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      border-radius: 0 0 50px 50px;
+      box-shadow: 0 15px 30px rgba(0, 206, 201, 0.15);
+    }
+
+    .header-modern h1 { font-size: 50px; font-weight: 800; letter-spacing: -1px; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+    .header-modern p { font-size: 16px; opacity: 0.9; font-weight: 300; }
+
+    
+    .sticky-nav {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      margin: -30px 20px 0;
+    }
+
+    .nav-pills {
+      background: var(--glass-white);
+      backdrop-filter: blur(10px);
+      padding: 10px;
+      border-radius: 20px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      padding: 10px 25px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: 0.3s;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-mint);
+      color: white;
+      box-shadow: 0 5px 15px rgba(0, 206, 201, 0.3);
+      font-weight: 800;
+    }
+
+    
+    .main-container { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+
+    .category-label {
+      margin: 40px 0 25px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .category-label h2 { font-size: 28px; font-weight: 800; color: var(--deep-ocean); }
+    .category-label .dot-line { flex: 1; border-bottom: 3px dotted var(--accent-mint); opacity: 0.2; }
+
+    .grid-layout {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+   
+    .food-card {
+      background: white;
+      border-radius: 25px;
+      padding: 20px;
+      transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid #f0f0f0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .food-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+      border-color: var(--accent-mint);
+    }
+
+    .badge-price {
+      align-self: flex-start;
+      background: #e6fcfb; 
+      color: var(--deep-ocean);
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .food-icon-circle {
+      width: 60px;
+      height: 60px;
+      background: #f0f7f7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .food-info h3 { font-size: 18px; color: var(--text-dark); margin-bottom: 5px; }
+    .food-info p { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+
+    
+    .modern-footer {
+      background: white;
+      padding: 60px 20px;
+      border-top: 1px solid #eee;
+      margin-top: 80px;
+      text-align: center;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .footer-item h5 { color: var(--deep-ocean); font-size: 18px; margin-bottom: 10px; }
+    .footer-item p { color: var(--text-light); font-size: 14px; }
+
+  </style>
+</head>
+<body>
+
+  <header class="header-modern">
+    <h1>PIZZA HOUSE</h1>
+    <p>مذاق الانتعاش في كل قضمة</p>
+  </header>
+
+  <div class="sticky-nav">
+    <nav class="nav-pills" id="mainNavigation"></nav>
+  </div>
+
+  <main class="main-container" id="menuContent"></main>
+
+  <footer class="modern-footer">
+    <div class="footer-grid">
+      <div class="footer-item">
+        <h5>📍 فرعنا الإنعاشي</h5>
+        <p>القاهرة - الجديدة<br>شارع التسعين</p>
+      </div>
+      <div class="footer-item">
+        <h5>📱 اطلب هاتفياً</h5>
+        <p>19111<br>01223334445</p>
+      </div>
+      <div class="footer-item">
+        <h5>🕒 مفتوح الآن</h5>
+        <p>من ١١ صباحاً<br>إلى ٣ فجراً</p>
+      </div>
+    </div>
+    <p style="margin-top: 50px; opacity: 0.2; font-size: 10px; color: var(--text-light);">جميع الحقوق محفوظة © ٢٠٢٦ بيتزا هاوس</p>
+  </footer>
+
+  <script>
+    const menuConfig = [
+      { id: 'pizza', name: 'بيتزا فريش', icon: '🍕', count: 20, price: 130 },
+      { id: 'burger', name: 'برجر جريل', icon: '🍔', count: 15, price: 110 },
+      { id: 'chicken', name: 'دجاج مقرمش', icon: '🍗', count: 15, price: 95 },
+      { id: 'pasta', name: 'باستا ورويال', icon: '🍝', count: 10, price: 85 },
+      { id: 'sides', name: 'جانبيات', icon: '🍟', count: 10, price: 45 },
+      { id: 'sweets', name: 'تحلية', icon: '🍰', count: 10, price: 70 }
+    ];
+
+    const nav = document.getElementById('mainNavigation');
+    const container = document.getElementById('menuContent');
+
+    const descriptors = ['السبيشيال', 'الكلاسيك', 'اللايت', 'العائلي', 'المنعش', 'الشرقي', 'الرويال', 'المكسيكانو', 'بالكريمة'];
+
+    menuConfig.forEach(cat => {
+     
+      const btn = document.createElement('a');
+      btn.href = `#${cat.id}`;
+      btn.className = 'nav-btn';
+      btn.innerText = cat.name;
+      nav.appendChild(btn);
+
+      
+      const section = document.createElement('section');
+      section.id = cat.id;
+      
+      let gridHTML = '';
+      for (let i = 1; i <= cat.count; i++) {
+        const desc = descriptors[Math.floor(Math.random() * descriptors.length)];
+        const finalPrice = cat.price + (i * 2);
+        
+        
+        let itemIcon = cat.icon;
+        if (cat.id === 'pizza' && i % 4 === 0) itemIcon = '🌶️';
+        if (cat.id === 'pizza' && i % 5 === 0) itemIcon = '🍄';
+        if (cat.id === 'burger' && i % 3 === 0) itemIcon = '🥓';
+        if (cat.id === 'sweets' && i % 2 === 0) itemIcon = '🍩';
+        if (cat.id === 'chicken' && i % 3 === 0) itemIcon = '🌾';
+
+        gridHTML += `
+          <div class="food-card">
+            <div class="badge-price">${finalPrice} جنيه</div>
+            <div class="food-icon-circle">${itemIcon}</div>
+            <div class="food-info">
+              <h3>${cat.name.split(' ')[0]} ${desc}</h3>
+              <p>نعدها يومياً من أجود المكونات الطازجة لضمان المذاق الرائع والنظافة الفائقة التي تستحقها.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      section.innerHTML = `
+        <div class="category-label">
+          <h2>${cat.icon} ${cat.name}</h2>
+          <div class="dot-line"></div>
+        </div>
+        <div class="grid-layout">${gridHTML}</div>
+      `;
+      container.appendChild(section);
+    });
+
+    
+    const links = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      let activeId = "";
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) activeId = s.id;
+      });
+
+      links.forEach(l => {
+        l.classList.remove('active');
+        if (l.getAttribute('href') === `#${activeId}`) {
+          l.classList.add('active');
+          l.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    });
+
+    
+    if(links[0]) links[0].classList.add('active');
+  </script>
+</body>
+</html>
